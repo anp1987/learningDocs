@@ -7,8 +7,6 @@
 
 A **modern, enterprise-grade learning roadmap application** built with ASP.NET Core 8.0. Designed to help developers track and organize their technical knowledge across multiple domains.
 
-> 🎯 **Live Demo**: [https://your-deployed-url.com](https://your-deployed-url.com)
-
 ---
 
 ## ✨ Features
@@ -101,27 +99,42 @@ dotnet test
 
 ```
 learningDocs/
-├── .github/workflows/     # CI/CD pipeline
-├── Content/               # 📝 Markdown topic files (new data approach)
-│   ├── architecture/
-│   │   ├── _category.yml  # Category metadata
-│   │   ├── monolith.md    # One file per topic
-│   │   └── event-driven.md
-│   └── programming-languages/
-├── Data/                  # Repository & data loading
-│   ├── ITopicRepository.cs
-│   ├── TopicRepository.cs
-│   └── MarkdownContentLoader.cs
-├── Middleware/            # Custom middleware
-├── Models/               # Domain models
-├── Pages/                # Razor Pages UI
-│   └── Shared/           # Layouts & partials
-├── tests/                # xUnit test project
-├── wwwroot/              # Static assets
-├── ApiEndpoints.cs       # REST API (Minimal APIs)
-├── Program.cs            # App startup & DI
-├── Dockerfile            # Multi-stage Docker build
-└── docker-compose.yml    # Container orchestration
+├── src/
+│   └── learningDocs.Web/          # ASP.NET Core Web Application
+│       ├── ApiEndpoints.cs        # REST API (Minimal APIs)
+│       ├── Program.cs             # App startup & DI
+│       ├── Content/               # 📝 Markdown topic files
+│       │   ├── architecture/
+│       │   │   ├── _category.yml
+│       │   │   └── monolith.md
+│       │   └── programming-languages/
+│       ├── Data/                  # Repository & data loading
+│       │   ├── ITopicRepository.cs
+│       │   ├── TopicRepository.cs
+│       │   └── MarkdownContentLoader.cs
+│       ├── Middleware/            # Custom middleware
+│       ├── Models/                # Domain models
+│       ├── Pages/                 # Razor Pages UI
+│       │   └── Shared/
+│       └── wwwroot/               # Static assets
+├── tests/
+│   └── learningDocs.Tests/        # xUnit test project
+├── docs/                          # 📖 Documentation
+│   ├── Product/
+│   ├── Architecture/
+│   ├── AWS/
+│   ├── Security/
+│   ├── Database/
+│   ├── API/
+│   ├── DevOps/
+│   ├── ADR/
+│   ├── Runbooks/
+│   └── Roadmap/
+├── learningDocs.sln               # Solution file
+├── Directory.Build.props          # Shared build properties
+├── global.json                    # SDK version pinning
+├── Dockerfile                     # Multi-stage Docker build
+└── docker-compose.yml             # Container orchestration
 ```
 
 ## 🔌 API Endpoints

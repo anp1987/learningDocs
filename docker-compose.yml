@@ -7,7 +7,7 @@ services:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:8080
     volumes:
-      - ./Content:/app/Content:ro
+      - ./src/learningDocs.Web/Content:/app/Content:ro
       - ./logs:/app/logs
     restart: unless-stopped
     healthcheck:
