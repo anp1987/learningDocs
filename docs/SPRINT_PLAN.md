@@ -859,12 +859,3 @@ graph TB
 - **Medium** — Should have, improves UX significantly
 - **Low** — Nice to have, can defer to next sprint
 
----
-
-## How to Use This Plan
-1. Pick a sprint to work on
-2. Create a GitHub Project board for that sprint
-3. Convert tasks to GitHub Issues
-4. Work through issues one by one
-5. Create PR per feature, merge to `main`
-6. Tag a release at the end of each sprint (v1.0, v2.0, etc.)
