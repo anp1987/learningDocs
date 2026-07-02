@@ -1,0 +1,146 @@
+@page "{category}/{slug}"
+@model TopicDetailModel
+@{
+    ViewData["Title"] = Model.Topic!.Title;
+    var topic = Model.Topic!;
+    var cat = Model.Category!;
+    var levelClass = topic.Level switch
+    {
+        "Master" => "bg-danger",
+        "Essential" => "bg-primary",
+        "Working Knowledge" => "bg-success",
+        "Familiarity" => "bg-secondary",
+        _ => "bg-info"
+    };
+}
+
+<div class="container py-4" style="max-width: 800px;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-page="/Category" asp-route-slug="@cat.Slug">@cat.Icon @cat.Title</a></li>
+            <li class="breadcrumb-item active">@topic.Title</li>
+        </ol>
+    </nav>
+
+    <div class="mb-4">
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <h1 class="fw-bold mb-0">@topic.Title</h1>
+            <span class="badge @levelClass fs-6">@topic.Level</span>
+        </div>
+        <p class="text-muted">@cat.Icon @cat.Title</p>
+    </div>
+
+    <!-- Why -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold">
+                <span class="text-primary">❓</span> Why Learn This?
+            </h5>
+            <p class="card-text">@topic.Why</p>
+        </div>
+    </div>
+
+    <!-- When -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title fw-semibold">
+                <span class="text-success">⏰</span> When Do You Need It?
+            </h5>
+            <p class="card-text">@topic.When</p>
+        </div>
+    </div>
+
+    <!-- Key Points -->
+    @if (topic.KeyPoints.Count > 0)
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">
+                    <span class="text-warning">📌</span> Key Points to Study
+                </h5>
+                <div class="row row-cols-1 row-cols-md-2 g-2 mt-1">
+                    @foreach (var point in topic.KeyPoints)
+                    {
+                        <div class="col">
+                            <div class="d-flex align-items-start">
+                                <span class="text-muted me-2">▸</span>
+                                <span>@point</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Detailed Content -->
+    @if (!string.IsNullOrWhiteSpace(topic.Content))
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">
+                    <span class="text-info">📖</span> Detailed Learning Content
+                </h5>
+                <div class="mt-3 topic-content">
+                    @Html.Raw(topic.Content)
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm mb-4 bg-light">
+            <div class="card-body text-center py-5">
+                <h5 class="text-muted">📝 Detailed Content</h5>
+                <p class="text-muted mb-0">
+                    Content will be added here. This section will include detailed explanations,
+                    code examples, diagrams, and best practices.
+                </p>
+            </div>
+        </div>
+    }
+
+    <!-- Architect / CTO Perspective -->
+    @if (!string.IsNullOrWhiteSpace(topic.ArchitectPerspective))
+    {
+        <div class="card border-0 shadow-sm mb-4" style="border-left: 4px solid #6f42c1 !important;">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">
+                    <span style="color: #6f42c1;">🏛️</span> CTO / Architect Perspective
+                </h5>
+                <div class="mt-3 topic-content">
+                    @Html.Raw(topic.ArchitectPerspective)
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Interview Questions -->
+    @if (topic.InterviewQuestions.Count > 0)
+    {
+        <div class="card border-0 shadow-sm mb-4" style="border-left: 4px solid #fd7e14 !important;">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">
+                    <span style="color: #fd7e14;">🎯</span> Interview Questions
+                </h5>
+                <ol class="mt-3 mb-0">
+                    @foreach (var q in topic.InterviewQuestions)
+                    {
+                        <li class="mb-2">@q</li>
+                    }
+                </ol>
+            </div>
+        </div>
+    }
+
+    <!-- Navigation -->
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-page="/Category" asp-route-slug="@cat.Slug" class="btn btn-outline-secondary">
+            ← Back to @cat.Title
+        </a>
+        <a asp-page="/Index" class="btn btn-outline-primary">
+            🏠 All Categories
+        </a>
+    </div>
+</div>

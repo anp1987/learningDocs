@@ -1,0 +1,8 @@
+order: 3
+title: Architecture
+icon: "🏗️"
+description: "Architectural styles, patterns, and decisions — from monoliths to distributed systems."
+groups:
+  - Essential
+  - Advanced
+  - Familiarity

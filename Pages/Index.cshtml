@@ -1,0 +1,53 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Learning Roadmap";
+}
+
+<div class="container py-4">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">🗺️ Learning Roadmap</h1>
+        <p class="lead text-muted">
+            Your complete guide — <strong>@Model.TotalTopics topics</strong> across <strong>@Model.Categories.Count categories</strong>.
+            <br />You don't need expert-level knowledge in every area, but you should at least recognize the concepts and understand where they fit.
+        </p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var cat in Model.Categories)
+        {
+            var topicCount = cat.Groups.Sum(g => g.Topics.Count);
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm category-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="fs-3 me-2">@cat.Icon</span>
+                            <h5 class="card-title mb-0">
+                                <a asp-page="/Category" asp-route-slug="@cat.Slug" class="text-decoration-none text-dark stretched-link">
+                                    @cat.Order. @cat.Title
+                                </a>
+                            </h5>
+                        </div>
+                        <p class="card-text text-muted small mb-3">@cat.Description</p>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var grp in cat.Groups)
+                            {
+                                @foreach (var t in grp.Topics.Take(5))
+                                {
+                                    <span class="badge bg-light text-dark border">@t.Title</span>
+                                }
+                            }
+                            @if (topicCount > 5)
+                            {
+                                <span class="badge bg-secondary">+@(topicCount - 5) more</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0">
+                        <small class="text-muted">@topicCount topics · @cat.Groups.Count groups</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
